@@ -27,8 +27,9 @@ Pass count per applicable category. Leave out any category the matrix marks as n
 - [one line each: what was wrong, what changed]
 - [omit for detect-only and standalone-audit runs; nothing was rewritten]
 
-## Left alone on purpose
+## Left alone on purpose, and suggestions rejected
 - [specific detail kept and why, for example "kept the dentist-office aside: real detail, not a tell"]
+- [rejected suggestion: short reason]
 
 ## Fact-lock verification
 - [n] items checked, [n] unchanged, [n] intentionally revised (list which and why)
@@ -37,5 +38,6 @@ Pass count per applicable category. Leave out any category the matrix marks as n
 
 ## For you to check
 - [ ] Optional: detector scores on more than one tool, read as noisy signals (see the detector-methodology source)
+- Detector record (only if you supply results; full final text only): [tool, score, source, date, text version scored]
 - [ ] Suspect citations: [list, or "none"]
 - [ ] Final human read-through

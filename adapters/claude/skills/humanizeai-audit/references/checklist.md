@@ -32,7 +32,7 @@ No clear match: use the long-form column, the most complete set.
 ## AI-verifiable, checked before every delivery
 
 ### Leakage and statistical signals (always)
-- [ ] No collaborative phrasing, advice-to-the-user text, cutoff or retrieval disclaimers, unfilled placeholders, chatbot citation markup, chatbot tracking parameters, or mixed markup (`source-2-wikipedia/chatbot-leakage.md`)
+- [ ] No collaborative phrasing, advice-to-the-user text, cutoff or retrieval disclaimers, unfilled placeholders (deliberate ones excepted, see `humanizeai-rewrite` Phase 1), chatbot citation markup, chatbot tracking parameters, or mixed markup (`source-2-wikipedia/chatbot-leakage.md`)
 - [ ] Sentence lengths counted per paragraph: no more than two consecutive sentences within ~4 words of each other; paragraphs of 3+ sentences have one under 8 words and one over 20 where length allows (`source-4-detector-methodology/statistical-detector-signals.md`)
 - [ ] No em dashes or en dashes, and no spaced hyphen or double hyphen used as a dash, unless a voice sample overrides (`source-2-wikipedia/formatting-tells.md`)
 - [ ] Content-carrying phrasing checked for the default-predictable choice where a specific one exists
@@ -70,7 +70,7 @@ No clear match: use the long-form column, the most complete set.
 - [ ] No anecdote, person, figure, or source invented to sound human
 - [ ] Nothing specific flattened while chasing a pattern elsewhere on this list
 - [ ] Sentences the rewrite added or changed introduce no new tells (re-run the vocabulary and frame check on them)
-- [ ] No first-person stance, decision, lesson, or experience attributed to the writer that the original didn't state
+- [ ] No first-person stance, decision, lesson, or experience attributed to the writer that the original didn't state (the author's own recordings count when the brief turns on author anecdotes)
 
 ### Fact-lock verification (whenever a rewrite happened)
 - [ ] Every number, statistic, name, date, direct quote, URL, citation, and specific claim matches the original, or the change is intended and listed
