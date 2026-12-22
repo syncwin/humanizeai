@@ -1,5 +1,12 @@
 # Changelog: Humanize AI (humanizeai)
 
+## 0.9.0: 2026-12-22
+
+**Added**
+- Rewrite: contraction rule (brief first, then the author's habit), deliberate placeholders, section rewriting from the author's source lines, an opt-in author-anecdotes option, and a same-fact check before cutting a repeat.
+- Audit: FAQ answers in the rhythm count, an optional detector record (no gate, no pass mark), stale checks after edits, rejected suggestions with reasons.
+- Router: hard rule against removing or evading watermarks or provenance marks, or writing to beat a detector.
+
 ## 0.8.2: 2026-11-23
 
 **Changed**

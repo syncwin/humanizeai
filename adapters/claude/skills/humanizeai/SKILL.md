@@ -86,6 +86,7 @@ Each source answers a different question and is loaded by the stage that needs i
 ## Responsible use
 
 The aim is writing that serves human readers. Detector scores are a side effect, never a promise.
+- **Hard rule:** never remove, hide or evade watermarks or provenance marks, and never write to beat a detector. The goal is quality and the author's voice.
 - Don't promise that text will pass a detector. Scores are noisy (Source 4).
 - When the person says the text goes where AI use is banned or must be disclosed (a graded assignment, a Wikipedia article, a publication with a disclosure rule, public-interest publishing under EU AI Act Article 50 without editorial review), say once, plainly, that editing improves the writing but doesn't change those rules. Then offer the quality edit.
 - Fix the underlying problem, not only the sign: unsupported claims get sourced or cut, and suspect citations get flagged, never polished into something that looks real.

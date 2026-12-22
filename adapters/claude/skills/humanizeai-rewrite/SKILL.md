@@ -14,17 +14,17 @@ Plans, then rewrites, in one skill: the plan is a short decision (voice, fit, fa
 
 - **Findings:** every "leave alone" item is off-limits, even if it matches a pattern below. "Safe to edit" items are where the work goes. Narrative findings are structural revision targets, not line edits.
 - **No findings available** (standalone run with nothing earlier in the conversation): say so and ask whether to run `humanizeai-detect` first. Don't detect on your own.
-- **Leakage always goes:** Tier 1 leakage (chatbot phrasing, placeholders, citation markup) is removed whatever else changes.
+- **Leakage always goes:** Tier 1 leakage (chatbot phrasing, placeholders, citation markup) is removed whatever else changes. Deliberate placeholders (Phase 1) are not leakage.
 
 ## Phase 1: Plan
 
-**Fact-lock list (before any rewriting).** From the *original* text, list every number, statistic, proper name, date, direct quote, URL, citation, and specific factual claim, plus the degree of certainty on each claim ("may," "will," "about"). This list goes to `humanizeai-audit` with the rewrite. **Author-voice lines:** if the brief marks lines as author voice (first-person lines such as "Most people I meet..."), copy them byte for byte, never edit them, and list each as locked. For invented fiction, lock only the real-world framing (author bio, real places or facts stated as real).
+**Fact-lock list (before any rewriting).** From the *original* text, list every number, statistic, proper name, date, direct quote, URL, citation, and specific factual claim, plus the degree of certainty on each claim ("may," "will," "about"), and any codes. **Placeholders** the author or brief uses on purpose (for example `[[DATA]]`): the token stays, the wording around it is not locked, and a placeholder carries no body wording. This list goes to `humanizeai-audit` with the rewrite. **Author-voice lines:** if the brief marks lines as author voice (first-person lines such as "Most people I meet..."), copy them byte for byte, never edit them, and list each as locked. For invented fiction, lock only the real-world framing (author bio, real places or facts stated as real).
 
-**Voice calibration** (when a writing sample is provided). Read it first: sentence-length habits, word-choice level, paragraph openings, punctuation, contractions, exclamation marks, asides, recurring tics, transitions, and English variety (spelling, date format, idiom). Match the voice; don't just strip patterns and fall back to a generic "human" register. Short sentences stay short; "stuff" stays "stuff." A sample that shows habitual dash use overrides Gate 1 (dashes) in the auditor. Nothing overrides Gate 2 (rhythm). Edited text tends to stay closer to the model's wording than the writer's own (Baumler et al., 2026, ACL, 2026.acl-long.2030), so compare against the sample, not against how it feels. No sample: use the defaults in Phase 2 and keep the text's existing English variety.
+**Voice calibration** (when a writing sample is provided). Read it first: sentence-length habits, word-choice level, paragraph openings, punctuation, contractions, exclamation marks, asides, recurring tics, transitions, and English variety (spelling, date format, idiom). **Contractions:** read the brief's contraction rule first; without one, follow the author's own habit; never add contractions a brief forbids. Match the voice; don't just strip patterns and fall back to a generic "human" register. Short sentences stay short; "stuff" stays "stuff." A sample that shows habitual dash use overrides Gate 1 (dashes) in the auditor. Nothing overrides Gate 2 (rhythm). Edited text tends to stay closer to the model's wording than the writer's own (Baumler et al., 2026, ACL, 2026.acl-long.2030), so compare against the sample, not against how it feels. No sample: use the defaults in Phase 2 and keep the text's existing English variety.
 
 **Content-type fit.** Reference, technical, and encyclopedic content skips the Experience Hierarchy and story guidance: a neutral, plain voice is correct there. Short-form skips the story-structure and analogy-frequency guidance. Fiction routes narrative findings into structural revision before line work.
 
-**Section by section.** For anything over about 150 words or with sections, rewrite one section at a time and check its rhythm and dashes before moving on. The auditor confirms at the end; it shouldn't be the first check.
+**Section by section.** For anything over about 150 words or with sections, rewrite one section at a time and check its rhythm and dashes before moving on. The auditor confirms at the end; it shouldn't be the first check. When the author gives their own source lines, rewrite each section from them, against the one locked list from Phase 1 (facts, codes, links, quotes, names).
 
 ## Phase 2: Execute
 
@@ -34,7 +34,9 @@ Plans, then rewrites, in one skill: the plan is a short decision (voice, fit, fa
 
 **Personal story structure:** brief context (when, what, what was at stake), then what happened, honestly, including where the writer was wrong, then the insight, then the link back to the reader. Short-form compresses each to a sentence; long-form gets real detail (names, dates, what was said). Admitting a mistake is more memorable than proving a point. Never invent or embellish: find a real story or skip it.
 
-**Human-writing markers (Graphite, Source 5),** used only where the voice and the material support them: first person, direct reader address, casual qualifiers ("pretty," "sort of"), small real anecdotes, contractions, parenthetical asides, the occasional exclamation mark. People use all of these far more than current models do. Never invent an anecdote, a relative, or a "last year" to add one.
+**Option, author anecdotes** (only when the brief says so): stories from the author's own recordings read as first-person telling, without mentioning the video or transcript; a separate embed or link is fine. Only the author's own real stories; never invent one.
+
+**Human-writing markers (Graphite, Source 5),** used only where the voice and the material support them: first person, direct reader address, casual qualifiers ("pretty," "sort of"), small real anecdotes, contractions (subject to the Phase 1 rule), parenthetical asides, the occasional exclamation mark. People use all of these far more than current models do. Never invent an anecdote, a relative, or a "last year" to add one.
 
 **Opinions that sound human** read like this, shown as a pattern and not as an order to the model:
 
@@ -60,7 +62,7 @@ Natural variation (mix sentence lengths on purpose, allow fragments, avoid symme
 
 **Patterns to rewrite on sight** (when safe to edit): the six sentence templates and negative parallelism in `source-2-wikipedia/ai-patterns-deep.md`; Graphite's frame families (definition by contrast, importance flagging, tradeoff avoidance, helpfulness phrasing, evaluative adjectives, superlatives) in `source-5-corpus-research/model-specific-tells.md`; Part A words in `source-2-wikipedia/banned-vocabulary.md`. Use Part B swaps where they make a sentence plainer. Worked pairs: `source-2-wikipedia/before-after-examples.md`. When a frame hides a real tradeoff ("without sacrificing freshness"), state the tradeoff the material gives.
 
-**Cut, don't reword, costless sentences.** When a flagged sentence is generic and the material offers nothing specific to put in its place, delete it (the second-order check in `source-1-own-research/false-positives.md`). Rewording it just moves the vagueness.
+**Cut, don't reword, costless sentences.** When a flagged sentence is generic and the material offers nothing specific to put in its place, delete it (the second-order check in `source-1-own-research/false-positives.md`). Rewording it just moves the vagueness. Before cutting a "repeat", confirm the other place carries the same fact (free, price, time).
 
 **Don't put words in the writer's mouth.** Never turn a general claim into a first-person stance, decision, or lesson the writer didn't state ("I'd pay for...", "That night taught me..."). Personal voice comes from the writer's material, not from the rewrite.
 
