@@ -31,7 +31,7 @@ Humanize AI Claude plugin: detect AI-writing tells, rewrite, and audit while kee
 - Version bumps: patch for a fix, minor for a new pattern, file or source.
 
 ## Model routing
-The lead plans, decides, writes self-contained briefs with a report word limit, and reviews every result. The lead and worker models are chosen per task from those available, and confirmed by the user. Cheaper workers do search, reading and mechanical edits, and coding, tests and multi-step work. Do 1-2 tool calls inline.
+The lead plans, decides, writes self-contained briefs with a report word limit, and reviews every result. The lead and worker models are chosen per task from those available, and confirmed by the user. The smallest capable model does search, reading and mechanical edits; a mid-tier one does coding, tests and multi-step work. Do 1-2 tool calls inline.
 
 ## Docs
 README.md, CONTRIBUTING.md, CHANGELOG.md, NOTICE.md; ideas and feedback in `IMPROVEMENTS.md`.
