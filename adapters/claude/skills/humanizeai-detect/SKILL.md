@@ -4,7 +4,7 @@ description: 'Use for a diagnosis without a rewrite: "what makes this sound like
 license: MIT
 ---
 
-# AI Pattern Detector
+# Humanize AI: Detect
 
 Produces one tiered, filtered findings list per piece: what looks AI-typical, ranked by signal strength, with every finding put through the Specificity Gradient in the same pass. Knowledge paths below are under `${CLAUDE_PLUGIN_ROOT}/knowledge/`.
 

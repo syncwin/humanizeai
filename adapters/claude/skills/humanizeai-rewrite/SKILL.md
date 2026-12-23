@@ -4,7 +4,7 @@ description: "Use when asked to rewrite flagged AI tells in the writer's voice: 
 license: MIT
 ---
 
-# AI Pattern Remover
+# Humanize AI: Rewrite
 
 Plans, then rewrites, in one skill: the plan is a short decision (voice, fit, facts) that stays current because it sits next to the rewrite. Runs on the findings list from `humanizeai-detect`. Knowledge paths are under `${CLAUDE_PLUGIN_ROOT}/knowledge/`.
 
