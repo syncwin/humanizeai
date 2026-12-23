@@ -4,7 +4,7 @@ description: "Use for a final check before publishing: \"audit this\", \"run the
 license: MIT
 ---
 
-# Humanize AI Auditor
+# Humanize AI: Audit
 
 The confirmation layer, and the stage that runs in every mode. By now `humanizeai-rewrite` should have fixed most issues section by section; this pass expects to find little. If it finds something in a rewrite, fix it and re-scan before delivering. Knowledge paths are under `${CLAUDE_PLUGIN_ROOT}/knowledge/`.
 

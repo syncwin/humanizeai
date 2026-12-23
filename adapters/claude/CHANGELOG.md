@@ -1,5 +1,12 @@
 # Changelog: Humanize AI (humanizeai)
 
+## 0.9.1: 2026-12-24
+
+**Changed**
+- Audit skill title is now an action: "Humanize AI: Audit".
+- `AGENTS.md` names no fixed models. The lead and worker models are chosen per task from those available and confirmed by the user.
+- Detector score rule unchanged, confirmed by the owner on 2026-12-24: a score counts only for the full final text, never for sections, and never gates publishing.
+
 ## 0.9.0: 2026-12-22
 
 **Added**
